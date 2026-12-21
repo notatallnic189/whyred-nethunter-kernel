@@ -4,6 +4,8 @@
 
 [![Build](https://github.com/notatallnic189/whyred-nethunter-kernel/actions/workflows/build-kernel.yml/badge.svg)](https://github.com/notatallnic189/whyred-nethunter-kernel/actions/workflows/build-kernel.yml)
 [![Release](https://img.shields.io/github/v/release/notatallnic189/whyred-nethunter-kernel)](https://github.com/notatallnic189/whyred-nethunter-kernel/releases)
+[![Downloads](https://img.shields.io/github/downloads/notatallnic189/whyred-nethunter-kernel/total?label=downloads)](https://github.com/notatallnic189/whyred-nethunter-kernel/releases)
+[![Last commit](https://img.shields.io/github/last-commit/notatallnic189/whyred-nethunter-kernel?label=last%20commit)](https://github.com/notatallnic189/whyred-nethunter-kernel/commits/main)
 [![License](https://img.shields.io/badge/license-MIT-blue)](LICENSE)
 ![Device](https://img.shields.io/badge/device-Redmi%20Note%205%20Pro%20%28whyred%29-red)
 [![Telegram](https://img.shields.io/badge/Telegram-t.me%2Fwhyrednethunter-26A5E4?logo=telegram)](https://t.me/whyrednethunter)
@@ -17,9 +19,13 @@ GitHub Actions, shipped as a flashable AnyKernel3 zip, zero paid tools.
 
 **Community:** [XDA support thread](https://xdaforums.com/t/kernel-whyred-nethunter-kernel-for-los-18-1-hid-gadget-rtl8812au-injection-ci-built.4800231/) | [Telegram channel t.me/whyrednethunter](https://t.me/whyrednethunter) (release announcements, flash help) | [landing page](https://notatallnic189.github.io/whyred-nethunter-kernel/)
 
+**In a hurry:** back up `boot` in TWRP, flash the [latest zip](https://github.com/notatallnic189/whyred-nethunter-kernel/releases/latest), then run `tools/verify-on-device.sh` with the phone on USB and read the PASS lines. Rooted first means one flash; kernel first means root, then flash the same zip again. Step by step, with rollback and the FAQ: [Flash it](#flash-it-lineageos-181-verified-flow).
+
+Listed as the whyred kernel for LineageOS 18.1 in the [official Kali NetHunter kernel list](https://gitlab.com/kalilinux/nethunter/build-scripts/kali-nethunter-kernels/-/blob/main/devices.yml).
+
 Base: `LineageOS/android_kernel_xiaomi_sdm660` @ `lineage-18.1` (Linux 4.4.302)
 
-Actively maintained as of November 2026. Project landing page: <https://notatallnic189.github.io/whyred-nethunter-kernel/>
+Project landing page: <https://notatallnic189.github.io/whyred-nethunter-kernel/>
 
 ## Verified on real hardware
 
@@ -123,7 +129,9 @@ Where this stands: the systemless install of the driver is verified on a real
 device (the Magisk photo above). The monitor mode + injection test on an
 actual adapter is still pending, because no RTL8812AU-class adapter was on
 hand at release time. That is the one NetHunter feature not yet exercised
-end to end; everything else in this README was.
+end to end; everything else in this README was. If you have such an
+adapter, the test is written up and waiting in
+[#10](https://github.com/notatallnic189/whyred-nethunter-kernel/issues/10).
 
 ## WireGuard VPN, built in
 
@@ -309,6 +317,22 @@ Yes. The HID gadget exposes `/dev/hidg0` for keystroke injection.
 Yes, and you must NOT flash any NetHunter zip that contains a kernel. The
 safe, verified procedure is in
 [docs/nethunter-app-chroot-guide.md](docs/nethunter-app-chroot-guide.md).
+
+## Roadmap
+
+In order, and without dates:
+
+- **v1.3**: the pinned-source rebuild of 2026-11-25, with the firmware
+  user-helper regression fixed and this verification script in the repo.
+  Ships after a device pass on the release zip, like every release
+  ([#9](https://github.com/notatallnic189/whyred-nethunter-kernel/issues/9)).
+- **A real adapter on monitor mode and injection**: the one claim in this
+  README without a hardware pass behind it
+  ([#10](https://github.com/notatallnic189/whyred-nethunter-kernel/issues/10)).
+- **More external adapters**: `rtl8188eus`, `rtl8821cu` and `rtl8188gu` as
+  additional signed modules in the zip. `CONFIG_MAC80211` is off in this
+  kernel, so mac80211-based drivers would need it as a module first
+  ([#11](https://github.com/notatallnic189/whyred-nethunter-kernel/issues/11)).
 
 ## Known limitations (whyred hardware)
 
