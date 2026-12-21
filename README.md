@@ -103,9 +103,11 @@ ones and why than to let a reviewer discover them one by one:
   the running config: too useful while tinkering to drop, at the cost of
   a small information surface. `KALLSYMS_ALL` is inherited from the LOS
   base and stays for the same reason.
-- `FW_LOADER_USER_HELPER` is on (the deprecated `..._FALLBACK` path was
-  dropped): user-helper firmware loading is how external WiFi firmware
-  gets loaded on this tree.
+- `FW_LOADER_USER_HELPER` is on, and on this tree it cannot be on alone:
+  it is a hidden symbol that only `FW_LOADER_USER_HELPER_FALLBACK` selects,
+  so the fallback path ships with it. A bare `CONFIG_FW_LOADER_USER_HELPER=y`
+  line is dropped by Kconfig; `tools/check-defconfig.sh` fails the build
+  when a line of the NetHunter defconfig section goes missing that way.
 - Inherited debug options (`MAGIC_SYSRQ`, `SCSI_LOGGING`, `MMC_TEST` and
   friends) come from the LOS base defconfig and were left untouched.
 

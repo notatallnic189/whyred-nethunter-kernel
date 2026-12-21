@@ -83,6 +83,12 @@ make -C kernel-src O=out ARCH=arm64 CC="$PROTON/bin/clang" \
   CROSS_COMPILE_ARM32="$ARMTC/bin/arm-linux-androideabi-" \
   "${DEFCONFIG}"
 
+# The defconfig is a request; Kconfig can drop a line (hidden symbol, unmet
+# dependency). Fail here rather than ship a kernel that silently lacks a
+# setting the README promises.
+echo "[*] checking the NetHunter section survived Kconfig"
+tools/check-defconfig.sh "patches/configs/${DEFCONFIG}" kernel-src/out/.config
+
 echo "[*] building kernel Image.gz-dtb"
 make -C kernel-src O=out -j"${JOBS}" ARCH=arm64 CC="$PROTON/bin/clang" \
   CROSS_COMPILE="$PROTON/bin/aarch64-linux-gnu-" \
