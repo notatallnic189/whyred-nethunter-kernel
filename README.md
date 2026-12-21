@@ -203,6 +203,28 @@ Always verify the hash before flashing.
 
 **Verify after boot:**
 
+One command from the PC, phone on USB (debugging on, su granted to the
+shell): `tools/verify-on-device.sh`. It reads the kernel string, the
+NetHunter options in the running config, WireGuard, the USB device
+controller and the signature and vermagic of the installed `88XXau.ko`.
+It loads nothing and writes nothing on the phone. Output of a device on
+v1.2, abridged:
+
+```text
+[PASS] kernel string starts with 4.4.302-Nethunter-whyred
+[PASS] CONFIG_USB_CONFIGFS_F_HID=y: HID gadget for DuckHunter and BadUSB
+[PASS] CONFIG_USB_CONFIGFS_F_FS=y: functionfs for the NetHunter USB gadget
+[PASS] CONFIG_FW_LOADER_USER_HELPER=y: firmware loading for external WiFi adapters
+[PASS] CONFIG_MODULE_SIG_FORCE=y: unsigned modules are rejected
+[PASS] WireGuard 1.0.20210606 registered
+[PASS] 88XXau.ko carries a module signature
+[PASS] vermagic of 88XXau.ko matches the running kernel
+22 passed, 0 failed, 0 warnings
+```
+
+`--markdown` wraps the report for an issue, `--expect <uname -r>` also
+requires an exact kernel release. The same checks by hand:
+
 - `adb shell uname -a` shows `4.4.302-Nethunter-whyred-...`
 - `su -c ls /data/adb/modules/ak3-helper/system/lib/modules` shows `88XXau.ko` (the helper module; WireGuard is built-in since v1.2 builds skip the redundant `.ko`)
 - NetHunter app > Chroot Manager shows `Running!` for `/data/local/nhsystem/kali-arm64` (photo in the Verified section)
