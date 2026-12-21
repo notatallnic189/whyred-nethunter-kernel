@@ -23,8 +23,12 @@ error? Say what you expected vs what you got.
 
 **Logs**
 
-`dmesg`, `/proc/last_kmsg` or the recovery log. Use code fences. A module load
-failure without the `dmesg` line is unanswerable.
+`tools/verify-on-device.sh --markdown`, phone on USB: paste the whole block
+here. It covers the kernel string, the config options, the signed module and
+its vermagic in one go.
+
+`dmesg`, `/proc/last_kmsg` or the recovery log for what is left. Use code
+fences. A module load failure without the `dmesg` line is unanswerable.
 
 **Before you file**
 
