@@ -166,3 +166,8 @@ cd ..
 
 echo "[*] artifact: ${OUT_ZIP}"
 sha256sum "${OUT_ZIP}" | tee "${OUT_ZIP}.sha256"
+
+# Last look at what ships: the config embedded in the packaged kernel and
+# the module next to it, not the build tree they came from.
+echo "[*] inspecting the packaged zip"
+python3 tools/inspect-zip.py "${OUT_ZIP}" --defconfig "patches/configs/${DEFCONFIG}"

@@ -177,7 +177,11 @@ Device side proof shots live in the [Verified on real hardware](#verified-on-rea
 Download: [v1.2 zip](https://github.com/notatallnic189/whyred-nethunter-kernel/releases/download/v1.2/whyred-nethunter-kernel-20260911.zip) +
 [sha256](https://github.com/notatallnic189/whyred-nethunter-kernel/releases/download/v1.2/whyred-nethunter-kernel-20260911.zip.sha256).
 v1.2 sha256: `e384b892b8d851734345aabbff8ed580a0264c408361322998aa256098c1376e`.
-Always verify the hash before flashing.
+Always verify the hash before flashing. The hash says the zip is the one
+that was published; to see what is in it, `python3 tools/inspect-zip.py <zip>`
+reads the kernel release baked into the image, the NetHunter options in its
+embedded config and whether the module is signed and matches that kernel,
+without installing anything.
 
 **Order A, kernel first (this is what the photos above show):**
 
@@ -260,11 +264,15 @@ the kernel changes.
 
 GitHub Actions builds every push: grab the zip from the Actions artifacts or
 from the Releases page. Prefer local? Run `./build.sh` on any x86_64 Linux box
-with git, zip and the usual build tools installed. Every dependency the script
+with git, zip, python3 and the usual build tools installed. Every dependency the script
 pulls (kernel tree, both toolchains, driver, WireGuard, AnyKernel3) is pinned
 to an exact commit, so the same repo state always builds the same sources, and
 reruns reuse the local clones instead of re-downloading them. The overlay
-commit uses a fixed date, so version strings come out clean too. Found a
+commit uses a fixed date, so version strings come out clean too. Two checks
+run on their own: `tools/check-defconfig.sh` right after the defconfig step
+fails the build when Kconfig drops one of the NetHunter settings, and the
+last step reads the packaged zip back (`tools/inspect-zip.py`), the config
+embedded in the kernel and the module next to it. Found a
 security problem? [SECURITY.md](SECURITY.md) says where to report it.
 
 ## FAQ
