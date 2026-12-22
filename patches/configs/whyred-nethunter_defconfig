@@ -749,8 +749,11 @@ CONFIG_QMI_ENCDEC=y
 CONFIG_LOCALVERSION="-Nethunter-whyred"
 # Root from chroot/proot without AID_INET group binding
 # CONFIG_ANDROID_PARANOID_NETWORK is not set
-# Firmware load for external wifi adapters
-CONFIG_FW_LOADER_USER_HELPER=y
+# Firmware load for external wifi adapters. FW_LOADER_USER_HELPER is a hidden
+# symbol in this tree (no prompt, no default): only FW_LOADER_USER_HELPER_FALLBACK
+# selects it. A bare CONFIG_FW_LOADER_USER_HELPER=y line is dropped by Kconfig
+# and the build ends up with no user helper at all.
+CONFIG_FW_LOADER_USER_HELPER_FALLBACK=y
 # USB gadget features for NetHunter attacks
 CONFIG_USB_CONFIGFS_F_HID=y
 CONFIG_USB_CONFIGFS_F_FS=y
